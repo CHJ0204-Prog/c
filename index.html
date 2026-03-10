@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人空间 · 专属页面</title>
+    <!-- 使用柔和的现代字体与图标库 (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9faff 0%, #eef1f8 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #1e293b;
+        }
+
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            box-shadow: 0 30px 60px -20px rgba(0, 20, 40, 0.25),
+                        0 8px 20px -8px rgba(255, 255, 255, 0.8) inset;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 40px 70px -20px rgba(30, 64, 110, 0.3);
+        }
+
+        /* 两列布局：左侧个人信息 + 右侧专属卡片 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.2rem;
+            align-items: start;
+        }
+
+        /* ========== 左侧区域 ========== */
+        .profile-section {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 2.5rem;
+            padding: 2.2rem 2rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar-frame {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.8rem;
+            box-shadow: 0 15px 30px -8px rgba(160, 120, 200, 0.5);
+            border: 4px solid white;
+        }
+
+        .avatar-inner {
+            width: 110px;
+            height: 110px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.8rem;
+            font-weight: 300;
+            color: #4f4b7b;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238b7aa8" width="70px" height="70px"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>');
+            background-size: 60%;
+            background-position: center 55%;
+            background-repeat: no-repeat;
+        }
+
+        .profile-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+            color: #1e1e3f;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-tagline {
+            text-align: center;
+            font-size: 1.1rem;
+            background: #e1d9f5;
+            color: #3e3a6b;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 1rem auto 1.4rem;
+            width: auto;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+            border: 1px solid white;
+        }
+
+        .profile-bio {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #2d2a4b;
+            margin: 1.5rem 0 1.8rem;
+            text-align: center;
+            background: rgba(245, 240, 255, 0.5);
+            padding: 1.2rem;
+            border-radius: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b4278;
+            font-size: 1.7rem;
+            box-shadow: 0 10px 15px -8px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            border: 1px solid rgba(255,255,255,0.7);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: #4b4278;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 5px 12px -5px rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+        }
+
+        .detail-item i {
+            color: #7f6bb0;
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        /* ========== 右侧区域 ========== */
+        .dynamic-section {
+            background: #ffffffd6;
+            backdrop-filter: blur(4px);
+            border-radius: 2.5rem;
+            padding: 2rem 1.8rem;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 20px 30px -12px rgba(84, 67, 112, 0.2);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #272557;
+            margin-bottom: 1.8rem;
+            border-bottom: 3px dashed #cfc2f0;
+            padding-bottom: 0.8rem;
+        }
+
+        .section-title i {
+            background: #bfadf0;
+            padding: 0.6rem;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .interact-box {
+            background: #f5f1ff;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .interact-box p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #312e5a;
+        }
+
+        .quote-area {
+            font-style: italic;
+            background: white;
+            padding: 1rem 1.2rem;
+            border-radius: 2rem;
+            color: #3a3366;
+            margin: 1.2rem 0;
+            box-shadow: 0 4px 8px #e4d9fd;
+            font-size: 1.1rem;
+            border-left: 6px solid #a48ad4;
+        }
+
+        .quote-area i {
+            color: #a48ad4;
+            margin-right: 6px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .custom-btn {
+            background: white;
+            border: none;
+            padding: 0.9rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2e2952;
+            box-shadow: 0 6px 12px rgba(140, 120, 200, 0.15);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.15s;
+            border: 1px solid transparent;
+        }
+
+        .custom-btn:hover {
+            background: #3c3366;
+            color: white;
+            box-shadow: 0 12px 18px -8px #5f4d9b;
+            border-color: #ffffff50;
+        }
+
+        .custom-btn i {
+            font-size: 1rem;
+        }
+
+        .fun-fact {
+            background: #eae2fd;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.8rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px dotted white;
+            margin-top: 1.5rem;
+        }
+
+        .fun-fact i {
+            font-size: 2rem;
+            color: #6e55b6;
+        }
+
+        footer {
+            grid-column: span 2;
+            text-align: center;
+            margin-top: 2rem;
+            color: #5c5482;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* 响应式 */
+        @media (max-width: 750px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            footer {
+                grid-column: span 1;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* 装饰性小玩意儿 */
+        .glow-dot {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #ffd8f0, #cbadff);
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            z-index: -1;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.5;
+        }
+        .glow-dot2 {
+            width: 250px;
+            height: 250px;
+            background: #bbdefb;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景氛围光晕 -->
+    <div class="glow-dot"></div>
+    <div class="glow-dot2"></div>
+
+    <main class="card">
+        <div class="grid-container">
+            <!-- 左侧：个人专属信息 (你可以随意改成自己的名字/资料) -->
+            <section class="profile-section">
+                <div class="avatar-frame">
+                    <div class="avatar-inner"></div>
+                </div>
+                <h1 class="profile-name">林一·Code</h1>
+                <div style="text-align: center;">
+                    <span class="profile-tagline"><i class="fas fa-star" style="font-size: 0.8rem;"></i> 创意开发者 · 生活探险家 <i class="fas fa-star" style="font-size: 0.8rem;"></i></span>
+                </div>
+                <div class="profile-bio">
+                    ✦ 喜欢把想法变成简约好看的网页 ✦ <br> 目前正在探索前端与交互设计，热爱摄影、咖啡与爵士乐。
+                </div>
+
+                <!-- 社交/联系区 (图标链接可替换为自己的真实链接) -->
+                <div class="social-links">
+                    <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank" aria-label="微博/推特"><i class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank" aria-label="小红书/ins"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank" aria-label="个人博客"><i class="fas fa-blog"></i></a>
+                </div>
+
+                <!-- 联系方式卡片 -->
+                <div style="margin-top: 2rem;">
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>linyi.cool@own.page</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-pin"></i>
+                        <span>上海 / 数字游牧</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>网页诞生于 2026-03-10</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧：属于你的动态小天地 (可以自由定制) -->
+            <section class="dynamic-section">
+                <div class="section-title">
+                    <i class="fas fa-paint-brush"></i> 
+                    <span>我的专属组件</span>
+                </div>
+
+                <!-- 交互小卡片 1: 随机名言/每日一句 (每次刷新或点击变化) -->
+                <div class="interact-box">
+                    <p><i class="fas fa-quote-right" style="margin-right: 6px; opacity: 0.6;"></i> 今日灵感</p>
+                    <div id="quoteDisplay" class="quote-area">
+                        <i class="fas fa-quote-left"></i> 简洁的页面背后，是思维的繁花。
+                    </div>
+                    <button class="custom-btn" id="newQuoteBtn"><i class="fas fa-sync-alt"></i> 换一句</button>
+                </div>
+
+                <!-- 交互小卡片 2: 一个简单计数器 / 小游戏或专属消息 -->
+                <div style="background: #faf7ff; border-radius: 1.8rem; padding: 1.2rem 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 0.8rem;">
+                        <i class="fas fa-heart" style="color: #c55a8a; font-size: 2rem;"></i>
+                        <span style="font-weight: 600; font-size: 1.3rem;">今日小确幸</span>
+                    </div>
+                    <p style="margin-bottom: 0.8rem;">你点击了 <span id="clickCountDisplay" style="font-weight: 700; background: #dac8ff; padding: 2px 10px; border-radius: 20px;">0</span> 次专属按钮</p>
+                    
+                    <div class="button-group">
+                        <button class="custom-btn" id="clickCounterBtn"><i class="fas fa-hand-pointer"></i> 点我 +1</button>
+                        <button class="custom-btn" id="resetCounterBtn"><i class="fas fa-undo-alt"></i> 重置</button>
+                    </div>
+                    <!-- 隐藏的小彩蛋消息 -->
+                    <div id="secretMessage" style="margin-top: 1rem; font-size: 0.95rem; color: #6b21a5; background: #eadcff; padding: 0.6rem 1rem; border-radius: 30px; text-align: center; transition: 0.2s; display: none;">
+                        ⭐ 你已经点击超过5次啦，真爱我！ ⭐
+                    </div>
+                </div>
+
+                <!-- 趣味事实 / 当前时间板块 -->
+                <div class="fun-fact">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <span style="font-weight: 600;">🌱 此刻属于你</span><br>
+                        <span id="liveTime"></span>
+                    </div>
+                </div>
+
+                <!-- 小彩蛋: 隐藏音乐or个性宣言(点击出现) -->
+                <div style="margin-top: 1rem; text-align: right;">
+                    <span id="easterEgg" style="font-size: 0.9rem; color: #7a6aa6; border-bottom: 1px dashed #9d8acf; cursor: pointer;" onclick="showEgg()">✨ 戳我一下 ✨</span>
+                </div>
+            </section>
+            <footer>
+                ⚡ 属于你的网页 · 自由定制 · 由你定义 ⚡
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // ----- 右侧动态功能 (完全属于你的交互) -----
+
+            // 1. 名言切换 (小型库)
+            const quotes = [
+                "设计不只是它看起来怎样，还在于它怎样工作。",
+                "保持简单，保持极简。",
+                "代码是写给人看的，顺便给机器运行。",
+                "每天学习一点点，进步看得见。",
+                "你的个人网站，就是你的数字花园。",
+                "最好的方式是先去做。",
+                "创意就是连接事物。",
+                "做你爱的事，爱你做的事。"
+            ];
+            const quoteElem = document.getElementById('quoteDisplay');
+            const newQuoteBtn = document.getElementById('newQuoteBtn');
+            if (newQuoteBtn) {
+                newQuoteBtn.addEventListener('click', function() {
+                    const randomIndex = Math.floor(Math.random() * quotes.length);
+                    quoteElem.innerHTML = `<i class="fas fa-quote-left"></i> ${quotes[randomIndex]}`;
+                });
+            }
+
+            // 2. 点击计数器 + 彩蛋显示
+            let clickCount = 0;
+            const clickCountSpan = document.getElementById('clickCountDisplay');
+            const counterBtn = document.getElementById('clickCounterBtn');
+            const resetBtn = document.getElementById('resetCounterBtn');
+            const secretMsgDiv = document.getElementById('secretMessage');
+
+            function updateCounterDisplay() {
+                if (clickCountSpan) clickCountSpan.textContent = clickCount;
+                // 显示隐藏彩蛋：超过5次出现消息
+                if (secretMsgDiv) {
+                    if (clickCount >= 5) {
+                        secretMsgDiv.style.display = 'block';
+                    } else {
+                        secretMsgDiv.style.display = 'none';
+                    }
+                }
+            }
+
+            if (counterBtn) {
+                counterBtn.addEventListener('click', function() {
+                    clickCount++;
+                    updateCounterDisplay();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    clickCount = 0;
+                    updateCounterDisplay();
+                });
+            }
+
+            // 3. 实时更新时间 (每10秒刷新一次)
+            function updateLiveTime() {
+                const timeElem = document.getElementById('liveTime');
+                if (timeElem) {
+                    const now = new Date();
+                    const options = { 
+                        year: 'numeric', month: 'long', day: 'numeric', 
+                        hour: '2-digit', minute: '2-digit', second: '2-digit',
+                        hour12: false 
+                    };
+                    timeElem.textContent = now.toLocaleDateString('zh-CN', options) + '  ';
+                }
+            }
+            updateLiveTime();
+            setInterval(updateLiveTime, 10000); // 每10秒更新一次，不耗费性能
+
+            // 4. 个性签名彩蛋 (点击显示)
+            window.showEgg = function() {
+                alert("🎉 你就是这个页面的创造者！所有文字、样式、交互都可以改成你喜欢的模样。加油！");
+            };
+
+            // 5. 额外小细节：让页面标题变得个性化（可选）
+            // 如果希望显示访客名字，可以prompt，但为了简洁，不强制。可以取消下一行注释体验：
+            // let visitorName = prompt("嗨，怎么称呼你？", "朋友") || "朋友";
+            // if(visitorName) document.querySelector('.profile-name').innerHTML = visitorName + ' · Code';
+        })();
+    </script>
+
+    <!-- 注：头像区域默认用SVG占位，你可以替换成自己的图片。如需图片，将avatar-inner的背景改为照片即可。 -->
+</body>
+</html>
